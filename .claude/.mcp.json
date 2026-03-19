@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "douyin-mcp": {
+      "command": "uvx",
+      "args": ["douyin-mcp-server"],
+      "env": {
+        "API_KEY": "sk-flatzuhbkosurdoufpiqpakeggtocntfonzngelaxuwcgtim",
+        "DASHSCOPE_API_KEY": "sk-6df8c7d1739b4ccda211c3cc365ebe14"
+      }
+    }
+  }
+}
