@@ -302,3 +302,61 @@
 
 3. **禁止擅自提交或推送**
    - 未经用户明确确认，不得擅自创建 commit 或推送到 GitHub 远程仓库。
+
+---
+
+## 八、子 Agent 调用约定
+
+本仓库已经在 `.claude/agents/` 中配置了以下子 Agent，用于不同创作环节：
+
+- `short-video-director`：短视频导演 Agent
+- `nano-banana2-prompt-creator`：nano banana2 图片提示词 Agent（服化道）
+- `seedance2-storyboard-writer`：seedance2.0 分镜与提示词 Agent（分镜师）
+
+Claude 在本仓库中工作时，应遵守以下调用规则：
+
+1. **导演相关需求 → 调用 short-video-director**
+   - 触发条件示例：
+     - 用户给出故事梗概/Brief，要求设计短视频整体结构、镜头方向、节奏；
+     - 需要对服化道或分镜方案做“导演视角”的专业审核；
+   - 调用行为：优先通过 Agent 工具启动 `short-video-director` 子 Agent，由它产出或修订 `output/<项目>/director_v2.md`。
+
+2. **服化道 / 图片 prompt 需求 → 调用 nano-banana2-prompt-creator**
+   - 触发条件示例：
+     - 用户要求为角色、场景生成可直接喂给 nano banana2 的图片 prompt；
+     - 需要统一人物造型、场景光影、风格（如“邵氏武侠+老港片怪谈”）；
+   - 调用行为：使用 Agent 工具启动 `nano-banana2-prompt-creator` 子 Agent，由它产出或更新 `output/<项目>/art_v2.md` 中的 prompt。
+
+3. **分镜 / seedance2.0 提示词需求 → 调用 seedance2-storyboard-writer**
+   - 触发条件示例：
+     - 在导演和服化道基本定稿后，需要写结构化分镜表；
+     - 用户要求生成 seedance2.0 可直接使用的逐镜头提示词；
+   - 调用行为：使用 Agent 工具启动 `seedance2-storyboard-writer` 子 Agent，由它产出或更新 `output/<项目>/storyboard_v2.md`。
+
+4. **避免“装作子角色”而不调子 Agent**
+   - 当需求已经明显匹配上述 3 类子 Agent 时，应优先通过 Agent 工具调用对应子 Agent，而不是在主对话里简单改用“【导演视角】”等口吻代替。
+   - 只有在用户明确要求“不用子 Agent，只要简单帮我想想”，或 Agent 环境不可用时，才由主 Agent 临时扮演对应角色直接回答。
+
+5. **V1/V2 版本约定**
+   - `director.md` / `art.md` / `storyboard.md`：通常为初稿或在主 Agent 中手写/迭代的 V1 版本；
+   - `director_v2.md` / `art_v2.md` / `storyboard_v2.md`：由子 Agent 协同产出的 V2 版本，适合作为工具链（nano banana2 / seedance2.0）的“标准输入”。
+   - 在不影响用户指定的前提下，Claude 在解释或执行时优先参考 V2 文件内容，V1 作为对比与补充。
+---
+
+## 七、Git 提交流程约定
+
+在本仓库中，Claude 对工作区文件进行修改（Write/Edit 等）后必须遵守以下流程：
+
+1. **每次修改后先询问是否提交**
+   - 修改完成后，先向用户确认本次改动是否需要进入 git 提交。
+   - 若用户明确表示“不提交”或“稍后再说”，则不进行 `git add` / `git commit` / `git push` 操作。
+
+2. **提交前先确认提交信息**
+   - 当用户同意提交时，由 Claude 先根据本次改动草拟一条简洁的 commit message。
+   - 将 commit message 展示给用户确认，只有在用户确认后，才执行：
+     - `git add ...`
+     - `git commit -m "<确认后的提交信息>"`
+     - `git push`（仅在用户同意推送到远程时执行）。
+
+3. **禁止擅自提交或推送**
+   - 未经用户明确确认，不得擅自创建 commit 或推送到 GitHub 远程仓库。
