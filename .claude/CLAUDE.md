@@ -121,7 +121,7 @@ Claude 在这个仓库里的工作目标：
 当前配置的子 Agent：
 
 1. **`short-video-director`**（短视频导演 Agent）
-   - 作用：负责整体创意、故事结构、镜头方向，及对服化道 / 分镜方案的“导演视角”审核。
+   - 作用：概括整体创意、故事结构和镜头方向的标准，并说明导演如何对服化道 / 分镜方案进行“导演视角”审核（具体创作与审核由 `director-from-brief`、`producer-review-director`、`director-review-art`、`director-review-storyboard` 等 skills 执行）。
    - 详见：`.claude/agents/short-video-director.md`。
 
 2. **`nano-banana2-prompt-creator`**（nano banana2 图片 prompt Agent）
