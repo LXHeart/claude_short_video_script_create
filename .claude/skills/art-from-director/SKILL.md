@@ -163,9 +163,9 @@ version: 0.1.0
 
 本 skill 与仓库中的多 Agent 约定保持一致：
 
-- 只负责“服化道 / nano banana2 图片 prompt”这一环节；实际生成 prompt 时，可视项目复杂度与需要，直接在本 skill 中写出，或调用 `nano-banana2-prompt-creator` agent 生成后再整理入文档；
-- 不直接生成 seedance2.0 的分镜表与逐镜头提示词；
-- 当制片人需要完整流水线时，应与导演 skill（如 `director-from-brief`）和分镜 skill 一起使用。
+- 只负责“服化道 / nano banana2 图片 prompt”这一环节；在正式流水线中，通常由 `nano-banana2-prompt-creator` agent 在内部调用，用于完成具体的服化道设定与图片 prompt 撰写；
+- 主对话在生成正式服化道方案时，应优先调用 `nano-banana2-prompt-creator` agent，而不是直接调用本 skill 产出完整的 `art*.md` 文稿；仅当用户明确说明“先随便聊聊 / 不需要正式落地文档，只口头讨论一下”时，主对话才可以临时直接使用本 skill 做概念层服化道讨论；
+- 本 skill 不直接生成 seedance2.0 的分镜表与逐镜头提示词；当制片人需要完整流水线时，应与导演 skill（如 `director-from-brief`）和分镜 skill 一起使用。
 
 当在 `output/<项目标识>/` 下首次创建服化道文件时，优先使用：
 
