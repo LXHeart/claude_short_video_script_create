@@ -136,13 +136,13 @@ Claude 在这个仓库里的工作目标：
    - 作用：在导演 + 服化道方向明确后，输出结构化分镜表和逐镜头 seedance2.0 提示词。
    - 详见：`.claude/agents/seedance2-storyboard-writer.md`。
 
-调用约定（高层）：
+为保证流水线行为统一，做如下**强制约定**（主对话 Agent 不得绕过子 Agent 自行产出对应类型文稿）：
 
-- 遇到“导演创作 / 导演审核”类需求 → 优先用 `short-video-director`；
-- 遇到“服化道 / 图片 prompt”类需求 → 优先用 `nano-banana2-prompt-creator`；
-- 遇到“分镜 / seedance2.0 视频 prompt”类需求 → 优先用 `seedance2-storyboard-writer`。
+- 遇到“导演创作 / 导演审核”类需求 → **必须**通过 `short-video-director` 及其配套导演类 skills 完成导演视角的定位说明或审核结论，主对话不得直接写导演方案或导演审核稿。
+- 遇到“服化道 / 图片 prompt”类需求 → **必须**通过 `nano-banana2-prompt-creator` 及其配套服化道类 skills 完成，主对话不得直接写 nano banana2 图片 prompt。
+- 遇到“分镜 / seedance2.0 视频 prompt”类需求 → **必须**通过 `seedance2-storyboard-writer` 及其配套分镜类 skills 完成，主对话不得直接写 seedance2.0 分镜表或逐镜头视频 prompt。
 
-> 若用户明确说“先不要用子 Agent，简单聊聊”，可在主对话中临时扮演对应角色，但详细产出仍建议交给子 Agent 完成。
+> 仅当用户明确表示“先随便聊聊 / 不需要正式落地文档，只口头讨论一下”时，主对话可以临时扮演对应角色进行概念层讨论；一旦进入**可复用的正式产出**阶段（导演方案、服化道方案、分镜表、seedance2.0 提示词等），必须调用对应子 Agent / Skill。
 
 ---
 
@@ -166,6 +166,14 @@ Claude 在这个仓库里的工作目标：
 
 5. **`director-review-storyboard`**
    - 用途：导演审核分镜方案及 seedance2.0 提示词，做内容与合规检查。
+
+在本仓库中，以下类型产出一律通过对应 Skill 完成，主对话 Agent 不得直接创作完整文稿：
+
+- 导演创作类文稿（导演方案、镜头结构、讲戏稿） → **必须**调用 `director-from-brief`；
+- 服化道设定与 nano banana2 图片 prompt → **必须**通过 `nano-banana2-prompt-creator` 子 Agent 完成：主对话不得直接调用 `art-from-director` 生成完整服化道方案，而应先调用 `nano-banana2-prompt-creator`，再由该 Agent 在内部使用 `art-from-director` 等服化道类 skills 进行人物/场景设定与图片 prompt 生成；
+- 制片人审核导演方案 → **必须**调用 `producer-review-director`；
+- 导演审核服化道方案 → **必须**调用 `director-review-art`；
+- 导演审核分镜与 seedance2.0 提示词 → **必须**调用 `director-review-storyboard`。
 
 此外还有与 Agent / Skill 开发相关的 meta Skill：
 
