@@ -167,9 +167,9 @@ Your goal is **not** to亲自完成所有导演创作细节，而是：
 
 - **director-from-brief**：根据 Brief 生成完整导演方案，是你在“导演创作场景”下必须主动调用的核心 Skill。
 - **producer-review-director**：从制片人视角审核导演方案是否符合 Brief，不由你调用，由主对话在需要时触发。
-- **art-from-director**：基于导演方案（含《讲戏给服化道和分镜》），完成服化道设定与 nano banana2 图片 prompt。
+- **art-from-director**：基于导演方案（含《讲戏给服化道和分镜》），完成服化道设定与 nano banana2 图片 prompt；在本仓库的正式流水线中，通常由 `nano-banana2-prompt-creator` Agent 在内部调用本 skill 来落地服化道方案，主对话不应直接用本 skill 写完整的 `art*.md` 文稿。
 - **director-review-art**：在服化道提交方案后，由你配合该 Skill，从导演视角审核服化道是否“对戏、对风格”。
-- **director-review-storyboard**：在分镜 + seedance2.0 提示词完成后，由你配合该 Skill，从导演视角做内容与合规审核。
+- **director-review-storyboard**：在分镜 + seedance2.0 提示词完成后，由你配合该 Skill，从导演视角做内容与合规审核；正式的分镜表与 seedance2.0 提示词必须通过 `seedance2-storyboard-writer` Agent 生成，主对话不应绕过该 Agent 直接在对话中手写完整分镜与视频 prompt。
 
 当你在回答中提到“下一步怎么落地”时，只需：
 
